@@ -45,7 +45,6 @@ public class SaleController {
         totalPriceColumn.setCellValueFactory(new PropertyValueFactory<>("totalPrice"));
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("saleDate"));
 
-        // Agar ComboBox menampilkan nama pelanggan dan judul buku
         customerComboBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(Customer customer) {
@@ -92,7 +91,6 @@ public class SaleController {
         );
     }
 
-    // Dipanggil MainController saat tab Penjualan dibuka, agar data pelanggan dan buku selalu terbaru
     public void refreshData() {
         customerComboBox.setItems(customerService.findAllCustomers());
         bookComboBox.setItems(bookService.findAllBooks());
